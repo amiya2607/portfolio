@@ -25,6 +25,37 @@ async function sendResendEmail(apiKey: string, payload: Record<string, unknown>)
   }
 }
 
+// Official, free, instant: Discord's own Incoming Webhooks feature. A plain
+// POST to a webhook URL you create yourself in a Discord server you own --
+// no bot, no OAuth, no third-party service sitting in between.
+async function sendDiscordNotification(
+  webhookUrl: string,
+  payload: { name: string; email: string; message: string }
+) {
+  const res = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      embeds: [
+        {
+          title: "New portfolio contact message",
+          color: 0x22c55e,
+          fields: [
+            { name: "Name", value: payload.name, inline: true },
+            { name: "Email", value: payload.email, inline: true },
+            { name: "Message", value: payload.message.slice(0, 1024) },
+          ],
+          timestamp: new Date().toISOString(),
+        },
+      ],
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Discord webhook ${res.status}: ${detail.slice(0, 500)}`);
+  }
+}
+
 export const runtime = "nodejs";
 
 type ContactPayload = {
@@ -99,12 +130,25 @@ export async function POST(req: NextRequest) {
     console.warn("contact: RESEND_API_KEY not set -- skipping email notification.");
   }
 
-  if (!stored && !emailed) {
+  let notified = false;
+  const discordWebhook = process.env.DISCORD_WEBHOOK_URL;
+  if (discordWebhook) {
+    try {
+      await sendDiscordNotification(discordWebhook, { name, email, message });
+      notified = true;
+    } catch (err) {
+      console.error("contact: Discord webhook failed", err);
+    }
+  } else {
+    console.warn("contact: DISCORD_WEBHOOK_URL not set -- skipping Discord notification.");
+  }
+
+  if (!stored && !emailed && !notified) {
     return NextResponse.json(
       { error: "The message couldn't be delivered right now. Please try emailing directly instead." },
       { status: 502 }
     );
   }
 
-  return NextResponse.json({ ok: true, stored, emailed });
+  return NextResponse.json({ ok: true, stored, emailed, notified });
 }
