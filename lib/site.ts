@@ -6,6 +6,10 @@ export const site = {
   email: "amiya2607@gmail.com",
   github: "https://github.com/amiya2607",
   linkedin: "https://linkedin.com/in/amiyasoni",
+  // wa.me deep link: opens the visitor's own WhatsApp with this number and a
+  // pre-filled message, which THEY send -- no backend, no WhatsApp Business,
+  // no third-party API involved.
+  whatsapp: "https://wa.me/917828233007?text=" + encodeURIComponent("Hi Amiya, I saw your portfolio and wanted to connect."),
   // Update once the real domain is live (also set NEXT_PUBLIC_SITE_URL in
   // Vercel to match). Used for canonical URLs, sitemap, robots and JSON-LD.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://amiyasoni.dev",

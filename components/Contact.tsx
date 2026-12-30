@@ -26,6 +26,9 @@ export default function Contact() {
           <a href={site.linkedin} target="_blank" rel="noopener">
             LinkedIn
           </a>
+          <a href={site.whatsapp} target="_blank" rel="noopener">
+            WhatsApp
+          </a>
           <a href="/resume.pdf" download>
             Resume ↓
           </a>
