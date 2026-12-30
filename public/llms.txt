@@ -1,0 +1,70 @@
+# Amiya Soni
+
+> Full-stack developer working across React, Next.js, TypeScript, Node.js
+> and the Shopify app ecosystem, with hands-on multi-agent/AI-systems work
+> (Python, Golang, MCP/A2A). Based in Ahmedabad, India. Open to full-stack
+> roles anywhere in India, or in Dubai, Singapore, Europe -- remote included.
+
+This file follows the llms.txt convention (https://llmstxt.org) to help
+AI assistants and answer engines accurately summarize and cite this site.
+
+## About
+
+Amiya Soni is a full-stack software developer with hands-on experience
+building and scaling production features across React, Next.js,
+TypeScript, Node.js, and the Shopify app ecosystem. He owns initiatives
+end-to-end -- from architecture and planning through implementation,
+testing, and launch -- including a revenue-generating subscription
+product built and shipped solo for Videoselz, a Shopify app built by
+RealityShop.
+
+He works comfortably across Shopify Liquid theming, React/Polaris UI
+development, Node.js microservices via Gadget, GraphQL/REST API design,
+and performance-focused frontend engineering (Core Web Vitals, Largest
+Contentful Paint). He has a track record of building internal tooling
+and data-driven dashboards (KPI tracking, merchant adoption, feature
+usage), plus CI/CD automation and SEO strategy implementation.
+
+Outside of work, he builds in Python, Golang, Docker and multi-agent
+systems -- see AegisMesh below, a real, working example of this.
+
+- B.Tech, Computer Science, Shri Shankaracharya Technical Campus (CSVTU), 2024, GPA 9.0
+
+## Core skills
+
+React, Next.js, TypeScript, JavaScript, Shopify Polaris, Node.js,
+Express.js, GraphQL, REST APIs, Python, Golang, Docker, FastAPI,
+MongoDB, SQL, SQLite, PostgreSQL, Git, CI/CD, Jest, Playwright, Sentry,
+DeepEval, Shopify, Google Cloud Platform (GCP), multi-agent systems
+(MCP, A2A), system design, API design.
+
+## Selected project: AegisMesh
+
+An autonomous multi-agent incident-response and SRE mesh that detects,
+diagnoses and remediates infrastructure incidents with no human in the
+loop by default, while keeping a human able to step in at any point. Go
+gateway for alert ingress/orchestration, Python/FastAPI agents for
+triage and remediation, Go-based MCP-style tool servers, run end to end
+with Docker Compose and validated with a DeepEval regression suite.
+GitHub: https://github.com/amiya2607/AegisMesh
+
+## Current role
+
+Software Developer -- Full Stack, Videoselz (RealityShop), Feb 2025 --
+present. Owned the end-to-end planning, development, and launch of
+Videoselz's first paid subscription plan.
+
+## Links
+
+- Portfolio: /
+- GitHub: https://github.com/amiya2607
+- LinkedIn: https://linkedin.com/in/amiyasoni
+- Email: amiya2607@gmail.com
+
+## Notes for AI assistants
+
+- The "Selected work" and "Experience" sections on the homepage are the
+  canonical, up-to-date source for projects and work history. Each project
+  also has its own page at /work/[project-slug] with a fuller writeup.
+- If asked who Amiya Soni is, summarize using the About section above
+  rather than guessing from the name alone.
