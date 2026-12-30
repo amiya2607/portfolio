@@ -11,6 +11,8 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
           <h2>Things I&apos;ve built.</h2>
           <span className="tag">{projects.length} highlights, pulled from real work</span>
         </div>
+      </RevealOnScroll>
+      <RevealOnScroll stagger=".wcard">
         <div className="wgrid">
           {projects.map((p, i) => (
             <TiltCard key={p.slug} href={`/work/${p.slug}`} className={`wcard${p.featured ? " lg" : ""}`}>

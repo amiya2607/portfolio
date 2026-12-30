@@ -6,3 +6,8 @@ out
 .env
 .env*.local
 .DS_Store
+
+# Leftover from the pre-Next.js static prototype -- not served by the app
+# (Next.js only serves from /public), left on disk but kept out of the repo.
+/index.html
+/resume.pdf
