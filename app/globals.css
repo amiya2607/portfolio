@@ -336,7 +336,12 @@ h1.hero-kinetic {
      used for the animated desktop version. */
   .hero-kinetic-wrap { height: auto; }
   h1.hero-kinetic { position: static; white-space: normal; }
-  .hero-role, .hero-sub { margin-left: auto; margin-right: auto; }
+  /* Centering the block (margin auto) keeps these sitting under the
+     centered heading/portrait above, but the TEXT inside stays left-aligned:
+     centering multi-line copy makes each wrapped line center independently,
+     so shorter lines drift inward and longer ones hug the edge -- a ragged,
+     misaligned look, worst on .hero-sub's three wrapped lines. */
+  .hero-role, .hero-sub { margin-left: auto; margin-right: auto; text-align: left; }
   .hero-links { justify-content: center; }
 }
 .pill {
